@@ -3,6 +3,7 @@
 mod fs_ops;
 mod system;
 mod explorer_hook;
+mod wallpaper;
 
 use tauri::Manager;
 
@@ -34,11 +35,15 @@ fn main() {
             explorer_hook::register_as_default,
             explorer_hook::unregister_default,
             explorer_hook::is_registered,
+            // Wallpaper
+            wallpaper::set_wallpaper,
+            wallpaper::list_wallpapers,
+            wallpaper::set_dark_mode,
+            wallpaper::is_dark_mode,
         ])
         .setup(|app| {
-            let _window = app.get_webview_window("main")
+            let _main = app.get_webview_window("main")
                 .expect("cửa sổ chính không tìm thấy");
-
             Ok(())
         })
         .run(tauri::generate_context!())
