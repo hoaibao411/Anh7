@@ -36,15 +36,8 @@ fn main() {
             explorer_hook::is_registered,
         ])
         .setup(|app| {
-            let window = app.get_webview_window("main")
+            let _window = app.get_webview_window("main")
                 .expect("cửa sổ chính không tìm thấy");
-
-            // Cửa sổ trong suốt cho hiệu ứng acrylic
-            #[cfg(target_os = "windows")]
-            {
-                use window_vibrancy::apply_mica;
-                let _ = apply_mica(&window, Some(true));
-            }
 
             Ok(())
         })
