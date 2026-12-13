@@ -1,0 +1,108 @@
+/* ═══════════════════════════════════════════════
+   MỤC 1: DRAG & DROP — Linux-style effects
+   Ghost, opacity, highlight, settle animation
+   ═══════════════════════════════════════════════ */
+
+/* Item nguồn khi đang kéo */
+.file-item.dragging-source {
+  opacity: var(--source-opacity);
+  transform: scale(0.98);
+  transition: opacity var(--duration-fast), transform var(--duration-fast);
+}
+
+/* Ghost preview theo con trỏ */
+.drag-ghost {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10000;
+  opacity: var(--ghost-opacity);
+  transform: scale(1.02);
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4))
+          drop-shadow(0 0 20px rgba(168, 85, 247, 0.3));
+  border-radius: var(--radius-card);
+  background: var(--bg-card);
+  border: 1px solid var(--border-hover);
+  padding: var(--gap-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-xs);
+  transition: transform 50ms linear;
+  will-change: transform, left, top;
+}
+.drag-ghost .file-icon svg { width: 36px; height: 36px; }
+.drag-ghost .file-name {
+  font-size: 11px;
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Badge số lượng khi kéo nhiều file */
+.drag-ghost .drag-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--neon-purple);
+  color: white;
+  font-size: 11px;
+  font-weight: var(--font-weight-bold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  box-shadow: 0 2px 8px rgba(168, 85, 247, 0.5);
+}
+
+/* Stack effect cho multi-file ghost */
+.drag-ghost.multi::before,
+.drag-ghost.multi::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  background: rgba(25, 18, 60, 0.3);
+  z-index: -1;
+}
+.drag-ghost.multi::before {
+  transform: translate(3px, 3px) rotate(2deg);
+}
+.drag-ghost.multi::after {
+  transform: translate(6px, 6px) rotate(4deg);
+}
+
+/* Drop target highlight */
+.file-item.drop-target,
+.sidebar-item.drop-target {
+  background: var(--bg-drop-target) !important;
+  border-color: var(--border-drop) !important;
+  box-shadow: 0 0 15px rgba(96, 165, 250, 0.3),
+              inset 0 0 15px rgba(96, 165, 250, 0.1) !important;
+  transition: all var(--duration-fast);
+}
+
+/* Settle animation khi thả */
+@keyframes settle {
+  0% { transform: scale(var(--settle-scale)); opacity: 0.7; }
+  60% { transform: scale(1.02); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.file-item.settling {
+  animation: settle var(--duration-settle) var(--ease-spring) forwards;
+}
+
+/* Neon glow pulsing trên drop zone hợp lệ */
+@keyframes drop-pulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(96, 165, 250, 0.2); }
+  50% { box-shadow: 0 0 20px rgba(96, 165, 250, 0.4); }
+}
+.content.drag-over {
+  outline: 2px dashed var(--border-drop);
+  outline-offset: -4px;
+  animation: drop-pulse 1.5s ease-in-out infinite;
+}

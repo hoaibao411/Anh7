@@ -1,0 +1,10 @@
+src-tauri/target/
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+shell-hook/registry-backup.reg
